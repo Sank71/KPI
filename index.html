@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meridian Trade Co. — Sales Ledger Dashboard</title>
+<meta name="description" content="A sales KPI dashboard with live filtering, auto-generated insights, and exportable ledger data." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="brand-mark">
+      <div class="stamp-seal">MTC</div>
+      <div>
+        <h1 id="company-name">Meridian Trade Co.</h1>
+        <div class="subtitle">Sales Performance Ledger</div>
+      </div>
+    </div>
+    <div class="ledger-no">
+      <div>Ledger No. <strong>2024–2025</strong></div>
+      <div><span>Full record spans</span> <span id="ledger-range"></span></div>
+    </div>
+  </header>
+
+  <div class="ticker" aria-label="Recent transactions ticker">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+
+  <section class="kpi-row" aria-label="Key performance indicators">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Revenue</div>
+      <div class="kpi-value" id="kpi-revenue">—</div>
+      <div id="kpi-revenue-delta"></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Orders</div>
+      <div class="kpi-value" id="kpi-orders">—</div>
+      <div id="kpi-orders-delta"></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Avg. Order Value</div>
+      <div class="kpi-value" id="kpi-aov">—</div>
+      <div id="kpi-aov-delta"></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Units Sold</div>
+      <div class="kpi-value" id="kpi-units">—</div>
+      <div class="kpi-delta flat">in view</div>
+    </div>
+  </section>
+
+  <div class="filter-bar" role="group" aria-label="Filters">
+    <div class="filter-group">
+      <label for="f-start">From</label>
+      <input type="date" id="f-start" />
+    </div>
+    <div class="filter-group">
+      <label for="f-end">To</label>
+      <input type="date" id="f-end" />
+    </div>
+    <div class="filter-group">
+      <label for="f-region">Region</label>
+      <select id="f-region">
+        <option value="all">All regions</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label for="f-category">Category</label>
+      <select id="f-category">
+        <option value="all">All categories</option>
+      </select>
+    </div>
+    <button class="btn-reset" id="btn-reset">Reset filters</button>
+    <button class="btn-export" id="btn-export">Export CSV</button>
+  </div>
+
+  <div class="insight-strip">
+    <span class="insight-tag">Auto-generated insight</span>
+    <span id="insight-text">Loading…</span>
+  </div>
+
+  <div class="chart-grid">
+    <div class="panel full">
+      <h2>Revenue Trend</h2>
+      <div class="panel-sub">Monthly revenue across the selected range</div>
+      <canvas id="chart-trend"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Revenue by Category</h2>
+      <div class="panel-sub">Where the revenue is coming from</div>
+      <canvas id="chart-category"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Revenue by Region</h2>
+      <div class="panel-sub">Geographic split</div>
+      <canvas id="chart-region"></canvas>
+    </div>
+    <div class="panel full">
+      <h2>Top Products</h2>
+      <div class="panel-sub">Highest-revenue SKUs in view</div>
+      <canvas id="chart-products"></canvas>
+    </div>
+  </div>
+
+  <div class="section-label">
+    <span>Ledger — Top 15 Transactions</span>
+    <span><span id="row-count">0</span> rows match current filters</span>
+  </div>
+  <div class="ledger-table-wrap">
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>ID</th><th>Date</th><th>Region</th><th>Category</th><th>Product</th><th>Rep</th><th>Qty</th><th>Revenue</th>
+        </tr>
+      </thead>
+      <tbody id="ledger-body"></tbody>
+    </table>
+  </div>
+
+  <footer class="foot">
+    <span>Sales KPI Dashboard — sample dataset, generated client-side</span>
+    <span>Built with vanilla JS + Chart.js</span>
+  </footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
